@@ -521,3 +521,13 @@ a.store:hover { background: var(--accent); border-color: var(--accent); transfor
 .coffee:hover { background: #ffe433; transform: translateY(-2px); }
 .coffee:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .coffee { transition: none; } .coffee:hover { transform: none; } }
+
+/* Guide pages (source/build-guides.mjs) */
+.guide { max-width: 760px; padding-block: 8px 56px; }
+.guide h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.12; margin: 18px 0 16px; }
+.guide h2 { font-size: 24px; margin: 40px 0 12px; }
+.guide h3 { font-size: 18px; margin: 24px 0 6px; }
+.guide p, .guide li { font-size: 17px; line-height: 1.6; color: var(--muted); }
+.guide .guide-intro { font-size: 19px; color: var(--ink); }
+.guide ol { padding-left: 22px; display: grid; gap: 8px; }
+.guide .stores { margin: 22px 0 8px; }

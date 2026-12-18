@@ -60,7 +60,12 @@ for (const [locale, copy] of Object.entries(translations)) {
   };
   const searchMarkup = [...alternateLinks, siteData].filter(Boolean).map(tag => `  ${tag}\n`).join('');
   const stationTotal = new Intl.NumberFormat(isEnglish ? 'en' : 'de').format(totalStations);
-  const markup = { searchMarkup, languageLinks, countries, stationTotal };
+  // Guide pages (build-guides.mjs), linked from the home pages in their own language.
+  const guideLinks = {
+    en: '<a href="guides/balkan-radio-android-auto-carplay/">Balkan radio in the car</a>\n      <a href="de/balkan-radio-in-deutschland/" lang="de">Balkan-Radio in Deutschland</a>\n      ',
+    'sr-Latn': '<a href="radio-uzivo-u-inostranstvu/">Radio u inostranstvu</a>\n      ',
+  }[locale] ?? '';
+  const markup = { searchMarkup, languageLinks, countries, stationTotal, guideLinks };
   const html = template.replace(/{{(\w+)}}/g, (_, key) => {
     if (Object.hasOwn(markup, key)) return markup[key];
     if (typeof values[key] !== 'string') throw new Error(`Missing ${locale} copy for ${key}`);
