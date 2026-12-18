@@ -427,6 +427,8 @@ a.store:hover { background: var(--accent); border-color: var(--accent); transfor
   font-weight: 600;
   line-height: 1.28;
 }
+.country-grid .station-count { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; opacity: .7; }
+.station-total { margin-top: 12px; font-size: 1.05em; }
 .country-grid img { flex: 0 0 auto; object-fit: contain; object-position: left center; }
 .text-link { color: var(--accent); font-weight: 650; text-decoration-thickness: 1px; text-underline-offset: .19em; }
 

@@ -12,6 +12,10 @@ const whispaHome = 'https://whispa-app.com/';
 const coffeeUrl = '';
 const template = coffeeUrl ? rawTemplate : rawTemplate.replace(/[ \t]*<!--coffee-->[\s\S]*?<!--\/coffee-->\n?/g, '');
 const flagCodes = ['rs', 'hr', 'ba', 'me', 'mk', 'si'];
+// Stations Talas lists per country, in flagCodes order (app 1.0.5; counted 18 Dec 2026 with the app's
+// own query and curation, minus its hidden stations). Count again and update when the app's list changes.
+const stationCounts = [366, 266, 164, 50, 52, 126];
+const totalStations = stationCounts.reduce((sum, count) => sum + count, 0);
 const route = code => code === 'en' ? '' : `${code.toLowerCase()}/`;
 const localeUrl = code => new URL(route(code), talasHome).href;
 const locales = Object.keys(translations);
@@ -46,7 +50,7 @@ for (const [locale, copy] of Object.entries(translations)) {
   }).join('\n          ');
   // Flags are distributed for local embedding by https://flagcdn.com/.
   const countries = flagCodes.map((code, index) =>
-    `<li><img src="${assets}flags/${code}.png" alt="" width="40" height="26"><span>${escape(copy.countryNames[index])}</span></li>`
+    `<li><img src="${assets}flags/${code}.png" alt="" width="40" height="26"><span>${escape(copy.countryNames[index])}</span><b class="station-count">${stationCounts[index]}</b></li>`
   ).join('\n          ');
 
   const values = {
@@ -55,7 +59,8 @@ for (const [locale, copy] of Object.entries(translations)) {
     shareImage: new URL('assets/talas-share.jpg', talasHome).href,
   };
   const searchMarkup = [...alternateLinks, siteData].filter(Boolean).map(tag => `  ${tag}\n`).join('');
-  const markup = { searchMarkup, languageLinks, countries };
+  const stationTotal = new Intl.NumberFormat(isEnglish ? 'en' : 'de').format(totalStations);
+  const markup = { searchMarkup, languageLinks, countries, stationTotal };
   const html = template.replace(/{{(\w+)}}/g, (_, key) => {
     if (Object.hasOwn(markup, key)) return markup[key];
     if (typeof values[key] !== 'string') throw new Error(`Missing ${locale} copy for ${key}`);
