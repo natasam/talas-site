@@ -37,12 +37,30 @@ for (const [locale, copy] of Object.entries(translations)) {
   const alternateLinks = searchLocales.includes(locale) ? searchLocales
     .map(code => `<link rel="alternate" hreflang="${code}" href="${localeUrl(code)}">`)
     .concat(`<link rel="alternate" hreflang="x-default" href="${talasHome}">`) : [];
-  const siteData = isEnglish ? `<script type="application/ld+json">${JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'WebSite',
-    name: 'Talas Balkan Radio',
-    url: talasHome,
-  })}</script>` : '';
+  // WebSite on the English home page; the app itself on every home page, in that page's language.
+  const appData = {
+    '@type': 'MobileApplication',
+    '@id': `${talasHome}#app`,
+    name: 'Talas – Balkan Radio',
+    alternateName: 'Talas Balkan Radio',
+    url: localeUrl(locale),
+    description: copy.description,
+    inLanguage: locale,
+    applicationCategory: 'MusicApplication',
+    operatingSystem: 'Android, iOS',
+    installUrl: 'https://play.google.com/store/apps/details?id=com.natashamisic.talas',
+    sameAs: [
+      'https://play.google.com/store/apps/details?id=com.natashamisic.talas',
+      'https://apps.apple.com/app/id6843320874',
+    ],
+    image: new URL('assets/talas-share.jpg', talasHome).href,
+    author: { '@type': 'Person', name: 'Natasa Misic' },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  };
+  const graph = isEnglish
+    ? [{ '@type': 'WebSite', '@id': `${talasHome}#website`, name: 'Talas Balkan Radio', url: talasHome }, appData]
+    : [appData];
+  const siteData = `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c')}</script>`;
   const languageLinks = Object.entries(translations).map(([code, language]) => {
     const current = code === locale ? ' aria-current="page"' : '';
     const url = `${localePath(code)}${code === 'en' ? '?lang=en' : ''}`;
@@ -77,7 +95,8 @@ for (const [locale, copy] of Object.entries(translations)) {
   await writeFile(new URL('index.html', directory), html);
 }
 
-const sitemapEntries = locales.map(locale => `  <url><loc>${localeUrl(locale)}</loc></url>`);
+const lastmod = new Date().toISOString().slice(0, 10);
+const sitemapEntries = locales.map(locale => `  <url><loc>${localeUrl(locale)}</loc><lastmod>${lastmod}</lastmod></url>`);
 await writeFile(new URL('sitemap.xml', output), [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

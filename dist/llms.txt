@@ -1,0 +1,24 @@
+# Talas Balkan Radio
+
+> Talas is a free app for listening to live Balkan radio: 1,024 stations from Serbia, Croatia, Bosnia and Herzegovina, Montenegro, North Macedonia and Slovenia, at home or abroad. It works on iPhone and Android, with Apple CarPlay and Android Auto.
+
+Key facts:
+- Get it: Google Play https://play.google.com/store/apps/details?id=com.natashamisic.talas and App Store https://apps.apple.com/app/id6843320874
+- Price: free. On Android phones one small ad under the player keeps it free; the iPhone app and car screens have none.
+- No account and no in-app analytics. Favorites and recently played stations stay on the device.
+- Station counts (app 1.0.5, Dec 2026): Serbia 366, Croatia 266, Bosnia and Herzegovina 164, Montenegro 50, North Macedonia 52, Slovenia 126.
+- Website languages: English, Serbian (Latin and Cyrillic), Croatian, Bosnian, Montenegrin, Macedonian, Slovenian.
+
+## Pages
+
+- [Talas home](https://talas-balkanmusic.eu/)
+- [Balkan radio in the car (Android Auto and CarPlay)](https://talas-balkanmusic.eu/guides/balkan-radio-android-auto-carplay/)
+- [Balkan-Radio in Deutschland](https://talas-balkanmusic.eu/de/balkan-radio-in-deutschland/)
+- [Radio uživo u inostranstvu](https://talas-balkanmusic.eu/sr-latn/radio-uzivo-u-inostranstvu/)
+- [Privacy policy](https://talas-balkanmusic.eu/privacy/)
+
+## Optional
+
+- [Ingred](https://ingred-app.com/): food additive scanner by the same developer
+- [Driveser](https://driveser.eu/): OBD2 car diagnostics app
+- [Whispa](https://whispa-app.com/): offline voice notes app
